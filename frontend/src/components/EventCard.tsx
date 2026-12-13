@@ -40,7 +40,7 @@ export default function EventCard({ event, isAdmin, onBook, onEdit, onDelete, on
           <input aria-label="Tickets" type="number" min={1} max={Math.max(event.seats, 1)} value={tickets} disabled={blocked}
             onChange={(e) => setTickets(Math.max(1, Math.min(event.seats, Math.floor(Number(e.target.value) || 1))))}
             className="w-14 border-2 border-ink bg-transparent px-2 text-center font-mono disabled:opacity-30" />
-          <button className="btn flex-1" disabled={blocked || busy} onClick={book}>
+          <button className="btn flex-1 whitespace-nowrap" disabled={blocked || busy} onClick={book}>
             {started ? 'Started' : soldOut ? 'Sold out' : 'Book'}
           </button>
         </div>
