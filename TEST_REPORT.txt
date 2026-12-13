@@ -1,0 +1,41 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+ RUN  v5.1.2 /sessions/rcw-013lmkzwbkcesozbfhrfn5ma/mnt/incubyte/backend
+ ✓ tests/auth.test.ts > POST /api/auth/register > creates a user and never returns the password 443ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > ignores a role sent by the client 68ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a duplicate email with 409 69ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects invalid input with 400 5ms
+ ✓ tests/events.test.ts > POST /api/events > lets an admin create an event 694ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > books tickets, stores the total price and reduces seats 713ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > returns a JWT for valid credentials 142ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > rejects a wrong password with 401 153ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > logs in a seeded admin with the admin role 127ms
+ ✓ tests/events.test.ts > POST /api/events > requires a token (401) and admin role (403) 282ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects invalid ticket count 0 and leaves seats unchanged 284ms
+ ✓ tests/events.test.ts > POST /api/events > rejects a duplicate event code with 409 257ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects invalid ticket count -1 and leaves seats unchanged 260ms
+ ✓ tests/events.test.ts > POST /api/events > rejects an unknown category with 400 262ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects invalid ticket count 1.5 and leaves seats unchanged 265ms
+ ✓ tests/events.test.ts > GET /api/events > lists only upcoming events, soonest first 265ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects invalid ticket count 2 and leaves seats unchanged 268ms
+ ✓ tests/events.test.ts > GET /api/events/search > filters by name, venue and category 259ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects invalid ticket count null and leaves seats unchanged 257ms
+ ✓ tests/events.test.ts > GET /api/events/search > filters by price and date range 261ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects more tickets than seats available 254ms
+ ✓ tests/events.test.ts > PUT /api/events/:id and DELETE /api/events/:id > updates an event 257ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects booking an event that has already started 257ms
+ ✓ tests/events.test.ts > PUT /api/events/:id and DELETE /api/events/:id > rejects updating to another event code with 409 254ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > keeps the price paid even if the event price changes later 261ms
+ ✓ tests/events.test.ts > PUT /api/events/:id and DELETE /api/events/:id > deletes an event, then 404s 273ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > returns 404 for an unknown event 275ms
+ ✓ tests/events.test.ts > POST /api/events/:id/add-seats > adds seats (admin only) and rejects non-positive numbers 265ms
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > returns only the logged-in user's bookings with event details 389ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cancels a booking and returns the seats 272ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot be cancelled twice 250ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > only the user who booked can cancel 372ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot cancel once the event has started 253ms
+ Test Files  3 passed (3)
+      Tests  33 passed (33)
+   Start at  16:20:57
+   Duration  20.48s (import 76%, tests 19%, transform 4%, worker 1%)
