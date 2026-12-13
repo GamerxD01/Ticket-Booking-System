@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@theme {
+  --color-paper: #f4efe6;
+  --color-ink: #1b1a17;
+  --color-stamp: #c2410c;
+  --color-muted: #6b6558;
+  --font-display: "Fraunces", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-sans: "Inter", sans-serif;
+}
+body { @apply bg-paper text-ink font-sans antialiased; }
+.perforation { background-image: radial-gradient(circle, var(--color-paper) 5px, transparent 5.5px); background-size: 100% 18px; }
+.field { @apply w-full border-b-2 border-ink/20 bg-transparent px-0 py-2 outline-none focus:border-stamp; }
+.btn { @apply inline-flex items-center justify-center bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-stamp disabled:cursor-not-allowed disabled:bg-ink/25; }
+.btn-ghost { @apply inline-flex items-center px-3 py-2 text-sm font-medium underline-offset-4 hover:underline; }
