@@ -1,6 +1,9 @@
 import cors from 'cors';
 import express from 'express';
 import { Db } from './db/connection';
+import { BookingRepository } from './modules/bookings/booking.repository';
+import { bookingRoutes } from './modules/bookings/booking.routes';
+import { BookingService } from './modules/bookings/booking.service';
 import { authRoutes } from './modules/auth/auth.routes';
 import { AuthService } from './modules/auth/auth.service';
 import { UserRepository } from './modules/auth/user.repository';
@@ -22,6 +25,10 @@ export function createApp({ db, jwtSecret }: AppDeps) {
 
   const requireAuth = authenticate(jwtSecret);
   const eventRepository = new EventRepository(db);
+  const bookingService = new BookingService(db, new BookingRepository(db), eventRepository);
+  const booking = bookingRoutes(bookingService, requireAuth);
+  app.use('/api/events', booking.onEvents);
+  app.use('/api/bookings', booking.onBookings);
   app.use('/api/events', eventRoutes(new EventService(eventRepository), requireAuth));
 
   app.use(errorHandler);
